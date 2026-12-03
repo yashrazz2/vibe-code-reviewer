@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, extname, join, resolve } from "node:path";
+const { existsSync, readdirSync, readFileSync, statSync } = require("node:fs");
+const { dirname, extname, join, resolve } = require("node:path");
 
 const TARGET_DIR = resolve(process.argv[2] || ".");
 const CODE_EXTS = new Set([".js", ".mjs", ".ts", ".tsx", ".jsx"]);
@@ -50,7 +50,7 @@ if (existsSync(envPath) && !existsSync(envExamplePath)) {
   console.log("[FAIL] .env exists without a matching .env.example template.");
 }
 
-// 4. Scan code files for case-sensitive relative import mismatches & TODO/FIXME blockers
+// 4. Scan code files for TODO/FIXME, truncated stubs & case-sensitive import mismatches
 const allFiles = walk(TARGET_DIR);
 for (const file of allFiles) {
   if (!CODE_EXTS.has(extname(file))) continue;
@@ -64,6 +64,20 @@ for (const file of allFiles) {
         file +
         ": Unresolved TODO/FIXME markers (" +
         blockers.length +
+        "x)",
+    );
+  }
+
+  const stubs = content.match(
+    /\/\/\s*\.\.\.\s*(rest of|existing code|same as before)/gi,
+  );
+  if (stubs) {
+    issues += stubs.length;
+    console.log(
+      "[FAIL] " +
+        file +
+        ": Truncated placeholder comment (" +
+        stubs.length +
         "x)",
     );
   }
