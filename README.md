@@ -18,7 +18,7 @@ Or copy `SKILL.md`, `references/`, and `scripts/` into your local `.claude/skill
 
 ## Run Pre-Ship QA
 
-    node scripts/check-ship.mjs ./
+    node scripts/check-ship.js ./
 
 ## Structure
 
@@ -31,7 +31,7 @@ Or copy `SKILL.md`, `references/`, and `scripts/` into your local `.claude/skill
     │   ├── debugging-protocol.md
     │   └── honesty-and-qa.md
     └── scripts/
-        └── check-ship.mjs
+        └── check-ship.js
 
 ## License
 
